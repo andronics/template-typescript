@@ -1,6 +1,8 @@
 # Template-owned: template-typescript. The stack slot base-ci.yml's required `ci` job calls:
 # the jobs that need the project installed. Cheap checks (the wiki standard, version and
 # lock file) run in base-ci's `checks` job through scripts/checks.d/20-typescript.sh.
+# Each job stops after CI_TIMEOUT_MINUTES (a repository variable, whole minutes; 15 when unset):
+# raise it for a slow project rather than editing this file (template-base decision 0009).
 name: Stack
 
 on:
@@ -14,6 +16,7 @@ jobs:
   test:
     name: Test (Node.js ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.CI_TIMEOUT_MINUTES || '15') }}
     strategy:
       fail-fast: false
       matrix:
@@ -79,6 +82,7 @@ jobs:
   integration:
     name: Integration tests
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.CI_TIMEOUT_MINUTES || '15') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -129,6 +133,7 @@ jobs:
   markdown:
     name: Markdown lint
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.CI_TIMEOUT_MINUTES || '15') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The image, globs and config live in the script, so a local run matches this one.
@@ -139,6 +144,7 @@ jobs:
   manifests:
     name: Dockerfile and contrib manifests
     runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(vars.CI_TIMEOUT_MINUTES || '15') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install validators
