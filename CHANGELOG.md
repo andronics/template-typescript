@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/andronics/template-typescript/compare/v2.1.7...v2.2.0) (2026-12-04)
+
+
+### ✨ Features
+
+* bound CI jobs ([#29](https://github.com/andronics/template-typescript/issues/29)) ([f19632e](https://github.com/andronics/template-typescript/commit/f19632e48bed7894eeb3bd8d4d8ec31e105eed0c))
+
+
+### 🐛 Bug Fixes
+
+* trim .agents/stack.md to leave room for base's agent rules ([#31](https://github.com/andronics/template-typescript/issues/31)) ([662196d](https://github.com/andronics/template-typescript/commit/662196d81b72f6173b9ed2d46662f40bbc1cfd21))
+
 ## [2.1.7](https://github.com/andronics/template-typescript/compare/v2.1.6...v2.1.7) (2026-11-04)
 
 
